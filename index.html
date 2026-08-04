@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+
+<html lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jurneo - Case Study</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#001849",
+                        "on-background": "#0b1c30",
+                        "primary": "#0050cb",
+                        "primary-container": "#0066ff",
+                        "inverse-primary": "#b3c5ff",
+                        "tertiary-fixed": "#e0e3e5",
+                        "surface-tint": "#0054d6",
+                        "primary-fixed": "#dae1ff",
+                        "on-secondary-container": "#55637d",
+                        "surface-bright": "#f8f9ff",
+                        "outline": "#727687",
+                        "on-secondary-fixed": "#0d1c32",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#f8f7ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "background": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#565a5b",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed-dim": "#b9c7e4",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#6f7274",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#39475f",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-container": "#f6f8fa",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface-variant": "#424656",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "secondary-container": "#d2e0fe",
+                        "secondary": "#515f78",
+                        "on-surface": "#0b1c30",
+                        "outline-variant": "#c2c6d8",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Poppins"],
+                        "headline-sm": ["Poppins"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Poppins"],
+                        "headline-md": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .soft-shadow {
+            box-shadow: 0px 10px 30px rgba(0, 102, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- Header (Shared Component) -->
+<header class="docked full-width top-0 sticky z-50 bg-primary dark:bg-primary">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-20">
+<div class="font-display-lg text-display-lg font-bold text-on-primary" style="font-size: 24px; line-height: 32px;">Jurneo</div>
+<nav class="hidden md:flex space-x-8">
+<a class="text-on-primary border-b-2 border-on-primary pb-1 font-label-md text-label-md scale-95 duration-200 ease-in-out hover:bg-on-primary/10 rounded-lg transition-all px-2" href="#case-study">Case Study</a>
+<a class="text-on-primary/80 hover:text-on-primary transition-colors font-label-md text-label-md scale-95 duration-200 ease-in-out hover:bg-on-primary/10 rounded-lg transition-all px-2" href="#design-process">Design Process</a>
+<a class="text-on-primary/80 hover:text-on-primary transition-colors font-label-md text-label-md scale-95 duration-200 ease-in-out hover:bg-on-primary/10 rounded-lg transition-all px-2" href="#components">Components</a>
+<a class="text-on-primary/80 hover:text-on-primary transition-colors font-label-md text-label-md scale-95 duration-200 ease-in-out hover:bg-on-primary/10 rounded-lg transition-all px-2" href="#results">Results</a>
+</nav>
+<button class="hidden md:block bg-on-primary text-primary font-label-md text-label-md px-6 py-2 rounded-full hover:bg-surface-bright transition-colors shadow-sm">Contact Me</button>
+<button class="md:hidden text-on-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- 1. Hero Section -->
+<section class="bg-primary text-on-primary relative overflow-hidden pt-20 pb-32" id="case-study">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="z-10">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6">Revolutionizing Travel Management with Jurneo</h1>
+<p class="font-body-lg text-body-lg text-on-primary/90 mb-10 max-w-lg">A comprehensive UX/UI case study focused on streamlining complex itineraries and enhancing the user journey for modern travelers.</p>
+<div class="flex flex-wrap gap-4">
+<span class="bg-on-primary/20 backdrop-blur-sm px-4 py-2 rounded-full font-label-md text-label-md border border-on-primary/30">UX/UI Design</span>
+<span class="bg-on-primary/20 backdrop-blur-sm px-4 py-2 rounded-full font-label-md text-label-md border border-on-primary/30">Prototyping</span>
+<span class="bg-on-primary/20 backdrop-blur-sm px-4 py-2 rounded-full font-label-md text-label-md border border-on-primary/30">User Research</span>
+</div>
+</div>
+<div class="relative z-10 flex justify-center md:justify-end">
+<div class="relative w-[300px] h-[600px] rounded-[40px] border-[10px] border-on-primary bg-surface shadow-2xl overflow-hidden flex items-center justify-center soft-shadow">
+<img class="w-full h-full object-cover" data-alt="A sleek, modern mobile application interface displayed on a smartphone screen. The app shows a vibrant blue and white color scheme with rounded cards displaying travel itineraries, flight details, and interactive map snippets. The design is clean, minimalist, and highly professional, reflecting a premium travel management tool." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCgN_tOo5KFgqZ83yDW2zDWL72ONE_U7zZXTQmX8xSrdUhomkirv4GCxk2_Zvc_PXDkb8KV99l47ge1_JbcTgIVDEEBxzdmfFhhwzF0TOZBfPnwAZQZlVg_pTrxUTWwZ1ynMXfmizIkkDwymPPGrvIYuCy6UOT1eCzPo825iT_WGMsP_58yCCGGn5X4yBcAk9cwPabH4HhJc4ukZNYxTfSfGgaWOSF96yihcEbBVYwE7JRJUBJfI-EBA"/>
+</div>
+</div>
+</div>
+<!-- Decorative background elements -->
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary-container rounded-full blur-[100px] opacity-50 translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
+</section>
+<!-- 2. Intro -->
+<section class="py-section-gap bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter text-center max-w-3xl">
+<h2 class="font-headline-md text-headline-md text-on-background mb-6">The Context</h2>
+<p class="font-body-lg text-body-lg text-secondary">Jurneo was conceived to address the fragmentation in travel planning. Modern travelers often juggle multiple apps for flights, hotels, and local transit. The objective was to design a unified, intelligent platform that consolidates these touchpoints into a seamless, intuitive experience, prioritizing clarity and ease of use.</p>
+</div>
+</section>
+<!-- 3. Problem Statement -->
+<section class="py-section-gap bg-surface">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<span class="text-primary font-label-md text-label-md uppercase tracking-wider mb-2 block">The Challenge</span>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-background mb-6">Information Overload in Travel Planning</h2>
+<p class="font-body-lg text-body-lg text-secondary mb-6">Users reported feeling overwhelmed by disjointed confirmation emails, scattered booking references, and a lack of real-time situational awareness during their trips. The primary pain point was cognitive load—travelers wanted a single source of truth.</p>
+<ul class="space-y-4">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-3 mt-1" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="font-body-md text-body-md text-secondary">Fragmented booking information across multiple platforms.</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-3 mt-1" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="font-body-md text-body-md text-secondary">High anxiety due to lack of real-time updates.</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-3 mt-1" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="font-body-md text-body-md text-secondary">Cumbersome itinerary sharing with travel companions.</span>
+</li>
+</ul>
+</div>
+<div class="rounded-2xl overflow-hidden soft-shadow bg-surface-container border border-outline-variant/30">
+<img class="w-full h-auto object-cover" data-alt="A conceptual illustration showing a stressed traveler surrounded by floating, messy paper documents, emails, and confusing app icons. The illustration uses a modern, flat vector style with subtle blue and gray tones, highlighting the chaos of unorganized travel planning on a light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAddaQJAdL9E_QjTx8MxCDzieZHSwlSlqfcryHcD-6dKjjcmwUX3iv7ar6JCGQcaNziN4M_iS9_l69rO7Cv5WJT8luCFwMnDS5MhKGgZZGJdhw4W2gknU9zwNVnmAIzslXLr_h9H5IFRfqaITZZNiZt-APqeFf5o5KrPY4-muOXk25xcbDTz-EzLAAeJyfonNzISWMaTW1m_4mGrcdGftfx3a_8pLh6sGQ8hLnXC4ChDp68cmKEWDCTuQ"/>
+</div>
+</div>
+</section>
+<!-- 4. Design Goals -->
+<section class="py-section-gap bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">Core Design Goals</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Goal 1 -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface">
+<div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">dashboard_customize</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Centralized Hub</h3>
+<p class="font-body-md text-body-md text-secondary">Consolidate all travel data into a single, easily navigable dashboard reducing cognitive load.</p>
+</div>
+<!-- Goal 2 -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface">
+<div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Real-time Clarity</h3>
+<p class="font-body-md text-body-md text-secondary">Provide instant, contextual updates on flight changes, delays, and gate information.</p>
+</div>
+<!-- Goal 3 -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface">
+<div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Effortless Sharing</h3>
+<p class="font-body-md text-body-md text-secondary">Enable seamless itinerary sharing and collaborative planning for group travel.</p>
+</div>
+</div>
+</div>
+</section><section class="py-20 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center mb-12">Research Insights</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<!-- Table Column -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant/30">
+<th class="py-4 font-label-md text-label-md">Focus Area</th>
+<th class="py-4 font-label-md text-label-md text-error">Current Process</th>
+<th class="py-4 font-label-md text-label-md text-primary">Jurneo Solution</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-outline-variant/30">
+<td class="py-4 font-bold">Workflow</td>
+<td class="py-4">Fragmented</td>
+<td class="py-4">Unified</td>
+</tr>
+<tr class="border-b border-outline-variant/30">
+<td class="py-4 font-bold">Cognitive Load</td>
+<td class="py-4">High</td>
+<td class="py-4">Streamlined</td>
+</tr>
+<tr>
+<td class="py-4 font-bold">Updates</td>
+<td class="py-4">Delayed</td>
+<td class="py-4">Real-time Sync</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Charts Column -->
+<div class="flex flex-col sm:flex-row justify-around items-center gap-8">
+<div class="text-center">
+<img alt="70% Donut Chart" class="w-32 h-32 mx-auto mb-4" src="https://lh3.googleusercontent.com/aida/AP1WRLt-LAUAxbLfOOFc2CBtS-8sCPPNe4mr2KdwMjAzCE0M7cB2uqz6f73G3SAmOUcTfAdZ_ZAy7SsiRkPatXiLtZe8cFCBKtseqZCnIx2KV0lImGwe2E5cXTdt2CgoogmpySvhGAGBqWE4-X6uP-oIPP7W_IDBBMoZFVT4vdQb5__Y8SIr2F8GCseBqUESr6wGoSQpQIFpx1aOV9Pe8vngSaxwbVvTxD_4x3nOF41po8PZ7DASxRiM5YCeVKC3"/>
+<p class="font-label-md text-label-md">Prefer unified apps</p>
+</div>
+<div class="text-center">
+<img alt="30% Donut Chart" class="w-32 h-32 mx-auto mb-4" src="https://lh3.googleusercontent.com/aida/AP1WRLsFi8gJr_1eub_KkbiSta_wWYnWv-fKEMHJWCCuBg6_xkdovQy2rrCBl2sKuoAkJNpFVp0NQsq_VC8Dp1Cljon05E1TuO-jvqrpfXvpZ0U0F1tUNkR8w16tWoredHbghOpkMXietRT8fttwc7oAx_la9Cd76ZxIjHv7epI1bZrRmxMqwDh3KfucQgtoDPT46CjdRAkMeA3nqpxo0qCsMk_z8DVJkdzCNH78dwV2gqn8XU6GHa-QIEE6kX4Q"/>
+<p class="font-label-md text-label-md">Report travel anxiety</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="py-section-gap bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">Target Audience</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1: Solo Travelers -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface">
+<div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Solo Travelers</h3>
+<p class="font-body-md text-body-md text-secondary">Users seeking independent adventure with streamlined tools for solo navigation and safety.</p>
+</div>
+<!-- Card 2: Business Professionals -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface">
+<div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">work</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Business Professionals</h3>
+<p class="font-body-md text-body-md text-secondary">Frequent flyers who require efficiency, real-time updates, and seamless integration with work schedules.</p>
+</div>
+<!-- Card 3: Group Planners -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface">
+<div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Group Planners</h3>
+<p class="font-body-md text-body-md text-secondary">Organizers who need collaborative tools for shared itineraries and cost-splitting with friends or family.</p>
+</div>
+</div>
+</div>
+</section><section class="py-section-gap bg-surface">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">User Journey</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface-container-lowest">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-6 text-on-primary font-bold text-headline-sm">
+          1
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Discovery</h3>
+<p class="font-body-md text-body-md text-secondary">User identifies a travel need and explores options within the app.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface-container-lowest">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-6 text-on-primary font-bold text-headline-sm">
+          2
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Planning</h3>
+<p class="font-body-md text-body-md text-secondary">Creating a unified itinerary by aggregating flight, hotel, and transit details.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface-container-lowest">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-6 text-on-primary font-bold text-headline-sm">
+          3
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Execution</h3>
+<p class="font-body-md text-body-md text-secondary">Real-time updates and seamless navigation during the trip.</p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center text-center p-8 rounded-2xl soft-shadow border border-outline-variant/20 bg-surface-container-lowest">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-6 text-on-primary font-bold text-headline-sm">
+          4
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Post-Trip</h3>
+<p class="font-body-md text-body-md text-secondary">Reviewing trip summaries and sharing itineraries with others.</p>
+</div>
+</div>
+</div>
+</section><section class="py-section-gap bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">User Persona</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-surface p-8 md:p-12 rounded-2xl soft-shadow border border-outline-variant/20">
+<!-- Left Column: Profile -->
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-primary mb-6">
+<img alt="Alex Johnson - User Persona" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj1WYApXFBPtkug5UGN7XMtMMF1Xxf4OzPLY2UtRPnW-cFdu-WZfFUkJw2jNPKS7BX4DQ6c_dzlu5_I8phvx1ToBjNg6JOLMpnlbIJ6AsmksKjbUjvkf8TRTz-TJWpZCCoOp2bjzs2CbEqd4LFZ2tnL94GtSZQ4ZHlGnAMAPNH3wFw56tFm9h8KkTgSNZUpHt4Bf94FCv9THRlae5a9_3-zY-PBUXqYYcqrCWHyW6amX8O4czDpRFRlQ"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-2">Alex Johnson</h3>
+<p class="font-label-md text-label-md text-primary mb-4 uppercase tracking-wider">Marketing Manager</p>
+<p class="font-body-md text-body-md text-secondary">A 28-year-old marketing manager who travels 10+ times a year for both work and leisure. Values efficiency and consolidated information.</p>
+</div>
+<!-- Right Column: Details -->
+<div class="space-y-6">
+<div>
+<h4 class="font-label-md text-label-md text-primary uppercase mb-2">Goals</h4>
+<ul class="list-disc list-inside font-body-md text-body-md text-secondary space-y-1">
+<li class="">To have all travel documents in one place</li>
+<li class="">Real-time updates without checking 5 different apps</li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary uppercase mb-2">Frustrations</h4>
+<ul class="list-disc list-inside font-body-md text-body-md text-secondary space-y-1">
+<li class="">Scattered confirmation emails</li>
+<li class="">Unexpected gate changes missed due to laggy apps</li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary uppercase mb-2">Tech Stack</h4>
+<p class="font-body-md text-body-md text-secondary">iOS, Google Workspace, Slack</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="py-section-gap bg-surface">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-display-lg text-display-lg text-center text-on-surface mb-6">Wireframes</h2>
+<p class="font-body-lg text-body-lg text-secondary text-center max-w-3xl mx-auto mb-12">Early structural planning focused on information architecture and core user flows, ensuring a seamless transition from concept to high-fidelity design.</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<!-- Wireframe 1 -->
+<div class="aspect-[9/16] bg-surface-container-high rounded-2xl border border-outline-variant/30 flex flex-col p-4 space-y-4">
+<div class="h-8 w-3/4 bg-outline-variant/20 rounded-full"></div>
+<div class="flex-grow bg-outline-variant/10 rounded-lg border border-dashed border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant/40 text-4xl">image</span>
+</div>
+<div class="space-y-2">
+<div class="h-3 w-full bg-outline-variant/20 rounded-full"></div>
+<div class="h-3 w-5/6 bg-outline-variant/20 rounded-full"></div>
+</div>
+</div>
+<!-- Wireframe 2 -->
+<div class="aspect-[9/16] bg-surface-container-high rounded-2xl border border-outline-variant/30 flex flex-col p-4 space-y-4">
+<div class="h-8 w-1/2 bg-outline-variant/20 rounded-full"></div>
+<div class="space-y-4">
+<div class="h-20 w-full bg-outline-variant/10 rounded-lg"></div>
+<div class="h-20 w-full bg-outline-variant/10 rounded-lg"></div>
+<div class="h-20 w-full bg-outline-variant/10 rounded-lg"></div>
+</div>
+</div>
+<!-- Wireframe 3 -->
+<div class="aspect-[9/16] bg-surface-container-high rounded-2xl border border-outline-variant/30 flex flex-col p-4 space-y-4">
+<div class="h-8 w-2/3 bg-outline-variant/20 rounded-full"></div>
+<div class="flex-grow grid grid-cols-2 gap-2">
+<div class="bg-outline-variant/10 rounded-lg"></div>
+<div class="bg-outline-variant/10 rounded-lg"></div>
+<div class="bg-outline-variant/10 rounded-lg"></div>
+<div class="bg-outline-variant/10 rounded-lg"></div>
+</div>
+</div>
+<!-- Wireframe 4 -->
+<div class="aspect-[9/16] bg-surface-container-high rounded-2xl border border-outline-variant/30 flex flex-col p-4 space-y-4">
+<div class="h-8 w-3/4 bg-outline-variant/20 rounded-full"></div>
+<div class="h-32 w-full bg-outline-variant/10 rounded-lg"></div>
+<div class="space-y-2">
+<div class="h-3 w-full bg-outline-variant/20 rounded-full"></div>
+<div class="h-3 w-full bg-outline-variant/20 rounded-full"></div>
+<div class="h-3 w-2/3 bg-outline-variant/20 rounded-full"></div>
+</div>
+<div class="mt-auto h-10 w-full bg-primary/20 rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">Typography</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Poppins -->
+<div class="p-8 rounded-2xl bg-surface border border-outline-variant/30 soft-shadow">
+<div class="font-label-md text-label-md text-primary mb-6 uppercase tracking-wider">Headings</div>
+<div class="font-display-lg text-[64px] leading-tight mb-2">Aa</div>
+<div class="font-headline-sm text-headline-sm text-secondary mb-6">Poppins</div>
+<div class="space-y-4">
+<div>
+<div class="font-label-md text-label-md text-outline mb-1">Display Large (48px)</div>
+<div class="font-display-lg text-display-lg text-on-background">Journey</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-outline mb-1">Headline Medium (24px)</div>
+<div class="font-headline-md text-headline-md text-on-background">Explore Destinations</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-outline mb-1">Headline Small (20px)</div>
+<div class="font-headline-sm text-headline-sm text-on-background">Flight Details</div>
+</div>
+</div>
+</div>
+<!-- Inter -->
+<div class="p-8 rounded-2xl bg-surface border border-outline-variant/30 soft-shadow">
+<div class="font-label-md text-label-md text-primary mb-6 uppercase tracking-wider">Body</div>
+<div class="font-body-lg text-[64px] leading-tight mb-2 font-normal">Aa</div>
+<div class="font-headline-sm text-headline-sm text-secondary mb-6">Inter</div>
+<div class="space-y-4">
+<div>
+<div class="font-label-md text-label-md text-outline mb-1">Body Large (18px)</div>
+<div class="font-body-lg text-body-lg text-on-background">A comprehensive UX/UI case study focused on streamlining itineraries.</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-outline mb-1">Body Medium (16px)</div>
+<div class="font-body-md text-body-md text-on-background">Consolidate all travel data into a single, easily navigable dashboard.</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-outline mb-1">Label Medium (14px)</div>
+<div class="font-label-md text-label-md text-on-background uppercase">View Itinerary</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap bg-surface">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">Color Palette</h2>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+<div class="flex flex-col soft-shadow rounded-xl">
+<div class="h-24 rounded-t-xl bg-primary"></div>
+<div class="p-4 bg-surface-container-highest rounded-b-xl border border-t-0 border-outline-variant/30">
+<div class="font-label-md text-label-md text-on-background">Primary</div>
+<div class="font-body-md text-body-md text-secondary">#0050cb</div>
+</div>
+</div>
+<div class="flex flex-col soft-shadow rounded-xl">
+<div class="h-24 rounded-t-xl bg-primary-container"></div>
+<div class="p-4 bg-surface-container-highest rounded-b-xl border border-t-0 border-outline-variant/30">
+<div class="font-label-md text-label-md text-on-background">Primary Container</div>
+<div class="font-body-md text-body-md text-secondary">#0066ff</div>
+</div>
+</div>
+<div class="flex flex-col soft-shadow rounded-xl">
+<div class="h-24 rounded-t-xl bg-surface-container"></div>
+<div class="p-4 bg-surface-container-highest rounded-b-xl border border-t-0 border-outline-variant/30">
+<div class="font-label-md text-label-md text-on-background">Surface Container</div>
+<div class="font-body-md text-body-md text-secondary">#e5eeff</div>
+</div>
+</div>
+<div class="flex flex-col soft-shadow rounded-xl">
+<div class="h-24 rounded-t-xl bg-background border border-outline-variant/30 border-b-0"></div>
+<div class="p-4 bg-surface-container-highest rounded-b-xl border border-t-0 border-outline-variant/30">
+<div class="font-label-md text-label-md text-on-background">Background</div>
+<div class="font-body-md text-body-md text-secondary">#f8f9ff</div>
+</div>
+</div>
+<div class="flex flex-col soft-shadow rounded-xl">
+<div class="h-24 rounded-t-xl bg-on-background"></div>
+<div class="p-4 bg-surface-container-highest rounded-b-xl border border-t-0 border-outline-variant/30">
+<div class="font-label-md text-label-md text-on-background">On Background</div>
+<div class="font-body-md text-body-md text-secondary">#0b1c30</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap bg-surface-container-low" id="components">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">UI Components</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-surface p-6 rounded-2xl soft-shadow border border-outline-variant/20 flex flex-col items-center">
+<div class="h-[400px] w-full rounded-xl overflow-hidden mb-4 border border-outline-variant/30">
+<img alt="Home Screen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhS1ZZse7GJjVmsoxOXVMAsmiq5qFpBv2QstytgdS-SrjHlQG2Y5sc461g3vsL6yOfKJREOA9Yua7Y1lGpQBizai_U0RalHGaTmPu5A6VCVQVkIVFLjYywM_rFBKfgP8ByiimfJnhYW296qvq-2bU2MOktMDEvgu14FfW2S0YiF3tzkvecyTXrf0rYP9T9cb0sjBOLC900auiY-NVm7cNwRN3r2WR-ePTuvd5j8B_lfM9C-QpBjlxjIA"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background">Home Screen</h3>
+</div>
+<div class="bg-surface p-6 rounded-2xl soft-shadow border border-outline-variant/20 flex flex-col items-center">
+<div class="h-[400px] w-full rounded-xl overflow-hidden mb-4 border border-outline-variant/30">
+<img alt="Itinerary Screen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0R8XrTcSOzYDffXmj_JL-aaMvK7ooeB5tuXNvc3W3acI3rstuuVjPueyNECrdTPvSyO3exvkFFznjb_s7jhPo-IKF4cbAXAvIY5fRZmMUqMXwkhCDwiuYwDThCZ7MSaiGUsebcAWyJwBy9gzAwURNwxnvchh2B8m7GS0AnmpW2cgCOYrNVSc4vSY5ilAJYhkSZcz9gn0CiO1C9Kz2OqaFd8qVi9rn8-wLJ3_vrfj1_p2keWkuaWagOQ"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background">Itinerary</h3>
+</div>
+<div class="bg-surface p-6 rounded-2xl soft-shadow border border-outline-variant/20 flex flex-col items-center">
+<div class="h-[400px] w-full rounded-xl overflow-hidden mb-4 border border-outline-variant/30">
+<img alt="Booking Details" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW7CinQ-x3oub3Ka8sCLsA8a-LCeYeJLdAY_yuae66a4tiWI-Z5O68ec4ceig9cwZGGoHEqmzEOf5ABfMRhw-Ch825HJRzKme2egWonPoFfPuyzFsl0dJtCFkDHQJhxQ-ukTz0KgIbfC6ysrKieHFL4okLt2n1C0b2H5NAaEG9f6q4xTuscgXnWZIGORoQ1Qctyh-Mp1kxNUHM9z2gPl4gYHkSipTX8Mmk6QBDZtdrpsl78TGQwf8s_w"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background">Booking Details</h3>
+</div>
+<div class="bg-surface p-6 rounded-2xl soft-shadow border border-outline-variant/20 flex flex-col items-center">
+<div class="h-[400px] w-full rounded-xl overflow-hidden mb-4 border border-outline-variant/30">
+<img alt="Settings Screen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0rQz3Qw0Bbqdp-IOXAUHbfOq4_xxM0SHyJ0OQcnMoQ7Juq9-09TiaDMHmuePypWmKU6wKypb5KQ5gPrC-m5mhUP89ze-WKBiO3V35TI5WH7bRhk_PHEjdO9AKKXiRQhrxt9IHG6hHs5PwfWSl5G-XQRXLxBi36_bc0Do3EfFejqS0ferd8LnXTxe3XDbsf079A9hkp6hP8HEFButui3tJG-UE-U-xFLzV43AWgzuGBC_PKI9ALnRQYw"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-background">Profile</h3>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap bg-surface">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">Key Features</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col p-8 rounded-2xl bg-surface-container-lowest soft-shadow border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">view_timeline</span>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Smart Itinerary</h3>
+<p class="font-body-md text-body-md text-secondary">Automatically parses booking emails to create a unified, timeline-based view of your entire trip.</p>
+</div>
+<div class="flex flex-col p-8 rounded-2xl bg-surface-container-lowest soft-shadow border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">sync</span>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Real-time Sync</h3>
+<p class="font-body-md text-body-md text-secondary">Stay updated with live flight tracking, gate changes, and delay notifications instantly pushed to your device.</p>
+</div>
+<div class="flex flex-col p-8 rounded-2xl bg-surface-container-lowest soft-shadow border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">share</span>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-3">Group Sharing</h3>
+<p class="font-body-md text-body-md text-secondary">Easily invite travel companions to view or collaborate on the itinerary, keeping everyone on the same page.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 14. Final UI & Results -->
+<section class="py-section-gap bg-surface" id="results">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-md text-headline-md text-center text-on-background mb-12">Final UI &amp; Impact</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+<div class="rounded-2xl overflow-hidden soft-shadow bg-surface-container border border-outline-variant/30 h-[500px]">
+<img class="w-full h-full object-cover" data-alt="High-fidelity mockup of a mobile app home screen. Features a welcoming header, a prominent search bar, and personalized travel recommendations displayed in clean, rounded cards. The UI uses the primary blue color palette and has a modern, minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhS1ZZse7GJjVmsoxOXVMAsmiq5qFpBv2QstytgdS-SrjHlQG2Y5sc461g3vsL6yOfKJREOA9Yua7Y1lGpQBizai_U0RalHGaTmPu5A6VCVQVkIVFLjYywM_rFBKfgP8ByiimfJnhYW296qvq-2bU2MOktMDEvgu14FfW2S0YiF3tzkvecyTXrf0rYP9T9cb0sjBOLC900auiY-NVm7cNwRN3r2WR-ePTuvd5j8B_lfM9C-QpBjlxjIA"/>
+</div>
+<div class="rounded-2xl overflow-hidden soft-shadow bg-surface-container border border-outline-variant/30 h-[500px]">
+<img class="w-full h-full object-cover" data-alt="High-fidelity mockup of a mobile app itinerary screen. Displays a vertical timeline of travel events, including flight departures, hotel check-ins, and activity schedules. Clean typography, subtle icons, and generous whitespace ensure readability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0R8XrTcSOzYDffXmj_JL-aaMvK7ooeB5tuXNvc3W3acI3rstuuVjPueyNECrdTPvSyO3exvkFFznjb_s7jhPo-IKF4cbAXAvIY5fRZmMUqMXwkhCDwiuYwDThCZ7MSaiGUsebcAWyJwBy9gzAwURNwxnvchh2B8m7GS0AnmpW2cgCOYrNVSc4vSY5ilAJYhkSZcz9gn0CiO1C9Kz2OqaFd8qVi9rn8-wLJ3_vrfj1_p2keWkuaWagOQ"/>
+</div>
+<div class="rounded-2xl overflow-hidden soft-shadow bg-surface-container border border-outline-variant/30 h-[500px]">
+<img class="w-full h-full object-cover" data-alt="High-fidelity mockup of a mobile app booking details screen. Shows a digital boarding pass with a QR code, flight number, gate information, and status updates. The design is highly legible with a clear visual hierarchy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW7CinQ-x3oub3Ka8sCLsA8a-LCeYeJLdAY_yuae66a4tiWI-Z5O68ec4ceig9cwZGGoHEqmzEOf5ABfMRhw-Ch825HJRzKme2egWonPoFfPuyzFsl0dJtCFkDHQJhxQ-ukTz0KgIbfC6ysrKieHFL4okLt2n1C0b2H5NAaEG9f6q4xTuscgXnWZIGORoQ1Qctyh-Mp1kxNUHM9z2gPl4gYHkSipTX8Mmk6QBDZtdrpsl78TGQwf8s_w"/>
+</div>
+<div class="rounded-2xl overflow-hidden soft-shadow bg-surface-container border border-outline-variant/30 h-[500px]">
+<img class="w-full h-full object-cover" data-alt="High-fidelity mockup of a mobile app profile/settings screen. Features a user avatar, account details, preferences, and a clean list of settings options. Consistent with the overall blue and white minimalist design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0rQz3Qw0Bbqdp-IOXAUHbfOq4_xxM0SHyJ0OQcnMoQ7Juq9-09TiaDMHmuePypWmKU6wKypb5KQ5gPrC-m5mhUP89ze-WKBiO3V35TI5WH7bRhk_PHEjdO9AKKXiRQhrxt9IHG6hHs5PwfWSl5G-XQRXLxBi36_bc0Do3EfFejqS0ferd8LnXTxe3XDbsf079A9hkp6hP8HEFButui3tJG-UE-U-xFLzV43AWgzuGBC_PKI9ALnRQYw"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<div class="p-8 rounded-2xl bg-primary text-on-primary text-center">
+<div class="font-display-lg text-display-lg mb-2">45%</div>
+<div class="font-label-md text-label-md opacity-80">Reduction in Task Time</div>
+</div>
+<div class="p-8 rounded-2xl bg-surface-container-high text-on-background text-center soft-shadow border border-outline-variant/20">
+<div class="font-display-lg text-display-lg text-primary mb-2">82%</div>
+<div class="font-label-md text-label-md text-secondary">Positive User Feedback</div>
+</div>
+<div class="p-8 rounded-2xl bg-surface-container-high text-on-background text-center soft-shadow border border-outline-variant/20">
+<div class="font-display-lg text-display-lg text-primary mb-2">3x</div>
+<div class="font-label-md text-label-md text-secondary">Increase in Itinerary Sharing</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="full-width bottom-0 bg-on-secondary-fixed dark:bg-on-secondary-fixed">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-gutter py-12 max-w-container-max mx-auto">
+<div class="font-headline-sm text-headline-sm font-bold text-on-primary-container mb-4 md:mb-0">
+                © 2024 Jurneo Case Study. Designed for Clarity.
+            </div>
+<div class="flex space-x-6">
+<a class="font-label-md text-label-md text-tertiary-fixed-dim hover:text-white transition-colors opacity-80 hover:opacity-100 transition-opacity hover:underline decoration-primary-fixed" href="#">Portfolio</a>
+<a class="font-label-md text-label-md text-tertiary-fixed-dim hover:text-white transition-colors opacity-80 hover:opacity-100 transition-opacity hover:underline decoration-primary-fixed" href="#">LinkedIn</a>
+<a class="font-label-md text-label-md text-tertiary-fixed-dim hover:text-white transition-colors opacity-80 hover:opacity-100 transition-opacity hover:underline decoration-primary-fixed" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>
